@@ -42,7 +42,7 @@ jobs:
           REPO: ${{ vars.REPO }}
           SHA: ${{ github.sha }}
         run: |
-            image="${REGISTRY}/${REPO}:${SHA}" >> $GITHUB_OUTPUT
+            echo "image=${REGISTRY}/${REPO}:${SHA}" >> $GITHUB_OUTPUT
 
     #  - name: Extract Docker Metadata (Tags)
     #    id: meta
