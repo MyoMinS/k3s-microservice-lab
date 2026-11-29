@@ -13,6 +13,7 @@ namePrefix: panel-
 
 images:
 - name: k3s-microservice-lab
+  newName: user-api-main
 
 labels:
 - includeSelectors: true
