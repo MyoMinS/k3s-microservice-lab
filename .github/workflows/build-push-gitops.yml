@@ -1,11 +1,11 @@
 name: Build and deploy via GitOps
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'apps/**'
-      - '.github/workflows/build-push-gitops.yml'
+  #push:
+  #  branches: [main]
+  #  paths:
+  #    - 'apps/**'
+  #    - '.github/workflows/build-push-gitops.yml'
   workflow_dispatch:
 
 permissions:
