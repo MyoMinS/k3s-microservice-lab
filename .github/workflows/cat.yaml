@@ -77,7 +77,7 @@ jobs:
           
           # Update the image tag (extracting just the name and tag without registry if needed, or full path)
           # kustomize edit set image <image-name>=<new-image:tag>
-          kustomize edit set image k3s-microservice-lab=$IMAGE_TAG
+          kustomize edit set image k3s-microservice-lab=${{ steps.ecr.outputs.registry }}/${{ vars.REPO }}:$IMAGE_TAG
           
           # Configure Git credentials
           git config --global user.name "github-actions[bot]"
