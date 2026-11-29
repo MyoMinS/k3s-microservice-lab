@@ -14,7 +14,7 @@ namePrefix: panel-
 images:
 - name: k3s-microservice-lab
   newName: 484907514740.dkr.ecr.ap-southeast-1.amazonaws.com/k3s-microservice-lab-cat
-  newTag: b7db0b6d9cedc1b4d6b3d149fbd9f3754693f56b
+  newTag: baf7e29e2d5f48f8f34d5362f075b05d9d35f409
 
 labels:
 - includeSelectors: true
