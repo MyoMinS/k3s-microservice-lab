@@ -12,7 +12,7 @@ namespace: demo
 namePrefix: user-
 
 images:
-- name: 484907514740.dkr.ecr.ap-southeast-1.amazonaws.com/k3s-microservice-lab-cat:ef1c6f1112d32897f7affa2190392c732b27fd77
+- name: k3s-microservice-lab
   newName: 484907514740.dkr.ecr.ap-southeast-1.amazonaws.com/k3s-microservice-lab-dog
   newTag: ef1c6f1112d32897f7affa2190392c732b27fd77
 
