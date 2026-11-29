@@ -72,7 +72,7 @@ jobs:
           FULL_IMAGE_TAG: ${{ steps.build-image.outputs.image }}
         run: |
           # Navigate to your kustomize overlay directory
-          cd k8s/application/overlay/dev/panel-api
+          cd k8s/application/overlays/dev/panel-api
           
           # Update the image tag (extracting just the name and tag without registry if needed, or full path)
           # kustomize edit set image <image-name>=<new-image:tag>
