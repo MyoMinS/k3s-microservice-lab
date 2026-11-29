@@ -51,6 +51,8 @@ jobs:
           images: ${{ steps.ecr.outputs.registry }}/${{ vars.REPO }}
           tags: |
             type=sha,format=short
+            type=ref,event=branch
+            type=raw,value=user-api-${{ github.ref_name }}
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
