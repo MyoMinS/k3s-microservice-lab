@@ -34,15 +34,15 @@ jobs:
         id: ecr
         uses: aws-actions/amazon-ecr-login@v2
 
-      - name: Build and push immutable images
-        id: build-image
-        env:
-          REGISTRY: ${{ steps.ecr.outputs.registry }}
-          PROJECT_NAME: ${{ vars.PROJECT_NAME }}
-          REPO: ${{ vars.REPO }}
-          SHA: ${{ github.sha }}
-        run: |
-            echo "image=${REGISTRY}/${REPO}:${SHA}" >> $GITHUB_OUTPUT
+      #- name: Build and push immutable images
+      #  id: build-image
+      #  env:
+      #    REGISTRY: ${{ steps.ecr.outputs.registry }}
+      #    PROJECT_NAME: ${{ vars.PROJECT_NAME }}
+      #    REPO: ${{ vars.REPO }}
+      #    SHA: ${{ github.sha }}
+      #  run: |
+      #      echo "image=${REGISTRY}/${REPO}:${SHA}" >> $GITHUB_OUTPUT
 
       - name: Extract Docker Metadata
         id: meta
@@ -51,7 +51,6 @@ jobs:
           images: ${{ steps.ecr.outputs.registry }}/${{ vars.REPO }}
           tags: |
             type=sha,format=short
-            type=ref,event=branch
             type=raw,value=user-api-${{ github.ref_name }}
 
       - name: Set up Docker Buildx
@@ -65,14 +64,14 @@ jobs:
           push: true
         #  tags: ${{ steps.build-image.outputs.image }}
           tags: ${{ steps.meta.outputs.tags }}
-        # labels: ${{ steps.meta.outputs.labels }}
+          labels: ${{ steps.meta.outputs.labels }}
 
       - name: Setup Kustomize
         uses: imranismail/setup-kustomize@v3.0.0
 
       - name: Update Kustomize Image Tag
         env:
-          FULL_IMAGE_TAG: ${{ steps.build-image.outputs.image }}
+          FULL_IMAGE_TAG: ${{ steps.meta.outputs.tags }}
         run: |
           # Navigate to your kustomize overlay directory
           cd k8s/application/overlays/dev/panel-api
