@@ -6,7 +6,7 @@ on:
     branches: [main,develop]
     paths:
       - 'apps/cat/**'
-      - '.github/workflows/cat.yml'
+      - '.github/workflows/cat.yaml'
   workflow_dispatch:
 
 permissions:
