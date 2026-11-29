@@ -11,7 +11,7 @@ const server = http.createServer((request, response) => {
   }
   if (path === '/healthz' || path === '/cat' || path === '/cate') {
     response.writeHead(200, { 'content-type': 'text/plain' });
-    response.end('Daw Win Pa Pa Aung & U Myo Min Soe\n');
+    response.end('Ma Win Pa Pa Aung & U Myo Min Soe\n');
     return;
   }
   response.writeHead(404, { 'content-type': 'text/plain' });
