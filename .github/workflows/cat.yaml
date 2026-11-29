@@ -3,7 +3,7 @@ name: Build and deploy via GitOps
 
 on:
   push:
-    branches: [main]
+    branches: [main,develop]
     paths:
       - 'apps/cat/**'
       - '.github/workflows/cat.yml'
@@ -39,7 +39,7 @@ jobs:
         env:
           REGISTRY: ${{ steps.ecr.outputs.registry }}
           PROJECT_NAME: ${{ vars.PROJECT_NAME }}
-          REPO: ${{ vars.PROJECT_NAME }}
+          REPO: ${{ vars.REPO }}
           SHA: ${{ github.sha }}
         run: |
             image="${REGISTRY}/${REPO}:${SHA}" >> $GITHUB_OUTPUT
