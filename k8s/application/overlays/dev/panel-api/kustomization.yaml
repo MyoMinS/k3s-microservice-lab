@@ -12,10 +12,10 @@ namespace: demo
 namePrefix: panel-
 
 images:
-- name: 484907514740.dkr.ecr.ap-southeast-1.amazonaws.com/k3s-microservice-lab-cat
-  newTag: sha-724027d
 - name: k3s-microservice-lab
-  newName: user-api-main
+  newName: 484907514740.dkr.ecr.ap-southeast-1.amazonaws.com/k3s-microservice-lab-cat
+  newTag: sha-724027d
+
 
 labels:
 - includeSelectors: true
