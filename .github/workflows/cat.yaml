@@ -71,7 +71,7 @@ jobs:
 
       - name: Update Kustomize Image Tag
         env:
-          FULL_IMAGE_TAG: ${{ steps.meta.outputs.version }}
+          IMAGE_TAG: ${{ steps.meta.outputs.version }}
         run: |
           # Navigate to your kustomize overlay directory
           cd k8s/application/overlays/dev/panel-api
@@ -86,5 +86,5 @@ jobs:
           
           # Commit and push changes
           git add kustomization.yaml
-          git commit -m "ci: update image tag to $FULL_IMAGE_TAG [skip ci]"
+          git commit -m "ci: update image tag to $IMAGE_TAG [skip ci]"
           git push
