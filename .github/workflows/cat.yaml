@@ -71,7 +71,7 @@ jobs:
 
       - name: Update Kustomize Image Tag
         env:
-          FULL_IMAGE_TAG: ${{ steps.meta.outputs.tags }}
+          FULL_IMAGE_TAG: ${{ steps.meta.outputs.version }}
         run: |
           # Navigate to your kustomize overlay directory
           cd k8s/application/overlays/dev/panel-api
