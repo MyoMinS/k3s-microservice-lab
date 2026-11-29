@@ -13,8 +13,7 @@ namePrefix: panel-
 
 images:
 - name: k3s-microservice-lab
-  newName: 484907514740.dkr.ecr.ap-southeast-1.amazonaws.com/k3s-microservice-lab-cat
-  newTag: sha-283f4d7
+  newName: user-api-main
 
 labels:
 - includeSelectors: true
