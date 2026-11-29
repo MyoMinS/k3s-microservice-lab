@@ -4,7 +4,7 @@ metadata:
   name: root-app
   namespace: argocd
 spec:
-  project: default
+  project: demo
   source:
     repoURL: https://github.com/MyoMinS/k3s-microservice-lab.git
     targetRevision: main

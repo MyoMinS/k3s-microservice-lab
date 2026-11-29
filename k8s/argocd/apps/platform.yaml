@@ -6,7 +6,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: "-4"
 spec:
-  project: default
+  project: demo
   source:
     repoURL: https://github.com/MyoMinS/k3s-microservice-lab.git
     targetRevision: main

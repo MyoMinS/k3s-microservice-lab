@@ -84,4 +84,7 @@ Delete the Argo CD Application first, then `terraform -chdir=infra/addons destro
 
 ```sh
 kubectl create secret generic awssm-secret --from-file=./access-key  --from-file=./secret-access-key
+
+kubectl patch app APPNAME -p '{"metadata": {"finalizers": ["resources-finalizer.argocd.argoproj.io"]}}' --type merge
+
 ```
